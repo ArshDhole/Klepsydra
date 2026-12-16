@@ -28,7 +28,7 @@ export default async function DashboardPage({
   const db = getDb();
   const switches = listSwitches(db);
   const stats = getDashboardStats(db);
-  const events = listRecentEvents(db, 7);
+  const events = listRecentEvents(db, 4);
   const params = await searchParams;
   const flash = flashFromParams(params);
   const serverNow = nowMs();
@@ -180,7 +180,7 @@ export default async function DashboardPage({
             ))}
           </div>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-[1.55fr_0.45fr]">
+          <div className="mt-8 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
             <div>
               {others.length > 0 ? (
                 <>
@@ -204,7 +204,7 @@ export default async function DashboardPage({
                   </div>
                 </>
               ) : (
-                <div className="card p-6">
+                <div className="card flex h-full flex-col p-6">
                   <p className="eyebrow">The promise</p>
                   <p className="display mt-3 text-2xl leading-snug text-ink">
                     “The message is not the point. The point is that it arrives
@@ -213,12 +213,14 @@ export default async function DashboardPage({
                   <p className="mt-4 text-[12.5px] leading-relaxed text-muted">
                     {promiseBody}
                   </p>
-                  <Link
-                    href={`/switches/${primary?.id ?? ""}`}
-                    className="btn btn-ghost mt-5"
-                  >
-                    Open the watch
-                  </Link>
+                  <div className="mt-auto pt-5">
+                    <Link
+                      href={`/switches/${primary?.id ?? ""}`}
+                      className="btn btn-ghost"
+                    >
+                      Open the watch
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
